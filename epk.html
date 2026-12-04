@@ -21,7 +21,8 @@
     
     <style>
         /* Styles spécifiques pour l'EPK sans surcharger le fichier CSS principal */
-        .epk-hero { min-height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: 1px solid var(--color-border); }
+        .epk-hero { padding: 8rem 0 3rem; display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: 1px solid var(--color-border); }
+        .epk-actions { margin-top: 1.5rem; }
         .epk-hero h1 { font-size: clamp(2rem, 5vw, 4rem); }
         .epk-section { padding: 4rem 0; border-bottom: 1px solid var(--color-border); }
         .asset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
@@ -48,10 +49,13 @@
 
     <main>
         <section class="epk-hero">
-            <div class="container fade-up">
-                <span class="section-label">Management & Agency</span>
-                <h1>Electronic Press Kit</h1>
+            <div class="container">
+                <h1>Dossier de presse</h1>
                 <p style="color: var(--color-text-muted); max-width: 600px; margin: 1rem auto 0;">Ressources officielles, biographie et fiches techniques destinées aux professionnels de l'industrie musicale et aux médias.</p>
+                <div class="hero-actions epk-actions">
+                    <a href="Deygo_Josy_EPK_2026.pdf" class="btn btn-primary" download>Télécharger le dossier (PDF)</a>
+                    <a href="index.html#booking" class="btn btn-outline">Contacter le booking</a>
+                </div>
             </div>
         </section>
 
@@ -61,10 +65,10 @@
                     <span class="section-label">Executive Summary</span>
                     <h2>Deygo Josy</h2>
                     <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Originaire de Matam, Deygo Josy (Adama Diop) est le visage d'un mouvement qui allie l'héritage Halpular et le rap contemporain. Trilingue (Pulaar, Wolof, Français), il prépare actuellement son exposition internationale avec le projet <strong>SINNO</strong>, succédant à l'album <strong>VACCIN</strong> (2022).</p>
-                    <a href="mailto:contact@deygojosy.com" class="btn btn-primary">Contacter le Management</a>
+                    <a href="mailto:contact@deygojosy.com" class="btn btn-text">contact@deygojosy.com</a>
                 </div>
                 <div class="fade-up" style="transition-delay: 0.2s;">
-                    <img src="images/deygo-josy.webp" alt="Deygo Josy Press Photo" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--color-border); filter: grayscale(10%);">
+                    <img src="images/deygo-josy.webp" alt="Portrait de presse de Deygo Josy" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--color-border); filter: grayscale(10%);">
                 </div>
             </div>
         </section>
@@ -72,7 +76,7 @@
         <section class="epk-section bg-alt">
             <div class="container">
                 <div class="fade-up">
-                    <h2>Ressources & Assets</h2>
+                    <h2>Ressources à télécharger</h2>
                     <p style="color: var(--color-text-muted);">Téléchargez les éléments nécessaires pour vos articles et promotions.</p>
                 </div>
 
