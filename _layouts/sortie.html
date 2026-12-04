@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Deygo Josy</title><meta name="description" content="{{ page.title | escape }} · {{ page.artist | escape }}"><link rel="canonical" href="https://deygojosy.com{{ page.url }}">
+<meta property="og:title" content="{{ page.title | escape }} · Deygo Josy"><meta property="og:image" content="https://deygojosy.com{{ page.cover | escape }}">
+<link rel="icon" href="/images/favicon.webp"><link rel="stylesheet" href="/artiste.css"></head>
+<body><header><a class="brand" href="/">DEYGO JOSY</a><nav aria-label="Navigation principale"><a href="/">Accueil</a><a href="/musique/">Musique</a><a href="/concerts/">Concerts</a><a href="/epk.html">Presse</a><a href="/#booking">Booking</a></nav></header><main>
+<a href="/musique/">Toute la discographie</a>
+<article class="release"><img src="{{ page.cover | escape }}" alt="Visuel de {{ page.title | escape }}">
+<div><small>{{ page.kind | escape }} · {{ page.artist | default: 'Deygo Josy' | escape }}</small>
+<h1>{{ page.title | escape }}</h1>
+{% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+{% if page.tracks %}<h2>Dans le projet</h2><ol>{% for track in page.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol>{% endif %}
+{% if page.video %}<button id="play" data-video="{{ page.video | escape }}" hidden>Lire le clip ici</button>{% endif %}
+<a class="button" href="{{ page.link | escape }}">{{ page.button | default: 'Choisir ma plateforme' | escape }}</a>
+<button hidden id="share">Partager</button><p role="status" id="status"></p></div></article>
+<div id="player"></div>{% assign related = site.sorties | sort: 'rank' %}{% for entry in related %}{% if entry.url != page.url %}<a href="{{ entry.url }}">Découvrir aussi · {{ entry.title | escape }}</a>{% break %}{% endif %}{% endfor %}
+<script src="/musique.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer></body></html>

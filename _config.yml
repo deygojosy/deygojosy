@@ -1,0 +1,10 @@
+collections:
+  sorties:
+    output: true
+    permalink: /musique/:name/
+defaults:
+- scope:
+    path: ''
+    type: sorties
+  values:
+    layout: sortie

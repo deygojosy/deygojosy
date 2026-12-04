@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
@@ -8,11 +11,5 @@
    </url>
    <url><loc>https://deygojosy.com/musique/</loc></url>
    <url><loc>https://deygojosy.com/concerts/</loc></url>
-   <url><loc>https://deygojosy.com/musique/221/</loc></url>
-   <url><loc>https://deygojosy.com/musique/sinno/</loc></url>
-   <url><loc>https://deygojosy.com/musique/venom-ii/</loc></url>
-   <url><loc>https://deygojosy.com/musique/halloween/</loc></url>
-   <url><loc>https://deygojosy.com/musique/venom-i/</loc></url>
-   <url><loc>https://deygojosy.com/musique/fans/</loc></url>
-   <url><loc>https://deygojosy.com/musique/vaccin/</loc></url>
+{% for entry in site.sorties %}<url><loc>https://deygojosy.com{{ entry.url }}</loc></url>{% endfor %}
 </urlset>

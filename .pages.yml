@@ -1,0 +1,79 @@
+media:
+  input: images
+  output: /images
+content:
+- name: sorties
+  label: Sorties musicales
+  type: collection
+  path: _sorties
+  filename: '{primary}.md'
+  fields:
+  - name: title
+    label: Titre
+    type: string
+    required: true
+  - name: kind
+    label: Format
+    type: select
+    options:
+      values:
+      - Single
+      - Album
+      - Projet
+    required: true
+  - name: artist
+    label: Artiste
+    type: string
+    default: Deygo Josy
+  - name: cover
+    label: Pochette
+    type: image
+    required: true
+  - name: link
+    label: Lien d’écoute ou du clip
+    type: string
+    required: true
+    pattern:
+      regex: ^https://
+      message: Utilisez un lien HTTPS.
+  - name: button
+    label: Texte du bouton
+    type: string
+    default: Choisir ma plateforme
+  - name: rank
+    label: Position dans la discographie
+    type: number
+    default: 0
+  - name: summary
+    label: Présentation
+    type: text
+  - name: tracks
+    label: Titres du projet
+    type: string
+    list: true
+  - name: video
+    label: Identifiant YouTube (11 caractères)
+    type: string
+    pattern:
+      regex: ^[A-Za-z0-9_-]{11}$
+      message: Saisissez les 11 caractères de la vidéo.
+- name: editorial
+  label: Accueil et dossier de presse
+  type: file
+  path: _data/editorial.yml
+  fields:
+  - name: clip_label
+    label: Texte du bouton clip
+    type: string
+    required: true
+  - name: clip_url
+    label: Lien du clip
+    type: string
+    required: true
+    pattern:
+      regex: ^https://
+      message: Utilisez un lien HTTPS.
+  - name: press
+    label: Dossier de presse (PDF)
+    type: file
+    required: true

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deygo-josy-cache-v8';
+const CACHE_NAME = 'deygo-josy-cache-v9';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -31,6 +31,13 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(fetch(event.request).catch(async () =>
+      (await caches.match(event.request)) || (await caches.match('/index.html'))
+    ));
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
       return cachedResponse || fetch(event.request).catch(() => {
