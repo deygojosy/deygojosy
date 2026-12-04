@@ -2,8 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
       <loc>https://deygojosy.com/</loc>
-      <lastmod>2026-08-14</lastmod>
+      <lastmod>2026-12-04</lastmod>
       <changefreq>monthly</changefreq>
       <priority>1.0</priority>
    </url>
+   <url><loc>https://deygojosy.com/musique/</loc></url>
+   <url><loc>https://deygojosy.com/concerts/</loc></url>
+   <url><loc>https://deygojosy.com/musique/221/</loc></url>
+   <url><loc>https://deygojosy.com/musique/sinno/</loc></url>
+   <url><loc>https://deygojosy.com/musique/venom-ii/</loc></url>
+   <url><loc>https://deygojosy.com/musique/halloween/</loc></url>
+   <url><loc>https://deygojosy.com/musique/venom-i/</loc></url>
+   <url><loc>https://deygojosy.com/musique/fans/</loc></url>
+   <url><loc>https://deygojosy.com/musique/vaccin/</loc></url>
 </urlset>
