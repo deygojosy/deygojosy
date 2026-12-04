@@ -47,7 +47,15 @@ layout: null
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js')
+          // Refresh an existing visit once the new publication takes control.
+          let bookingEdited = false;
+          document.querySelector('#booking-form')?.addEventListener('input', () => { bookingEdited = true; }, {once: true});
+          if (navigator.serviceWorker.controller) {
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (!document.querySelector('#booking-form :focus') && !bookingEdited) location.reload();
+            }, {once: true});
+          }
+          navigator.serviceWorker.register('/sw.js', {updateViaCache: 'none'})
             .then(reg => console.log('Service Worker actif, PWA prête !'))
             .catch(err => console.error('Erreur Service Worker:', err));
         });

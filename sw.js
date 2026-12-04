@@ -1,48 +1,42 @@
-const CACHE_NAME = 'deygo-josy-cache-v9';
-const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/images/favicon.webp'
-];
+---
+layout: null
+---
+const release = '{{ site.time | date: "%s" }}';
+const cachePrefix = 'deygo-josy-cache-';
+const cacheName = cachePrefix + release;
+const offlineAssets = ['/', '/index.html', '/style.css', '/images/favicon.webp'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await Promise.all(offlineAssets.map(async path => {
+      const response = await fetch(path + '?build=' + release, {cache: 'reload'});
+      if (!response.ok) throw new Error('Precache failed: ' + path);
+      await cache.put(path, response);
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys.map(key => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    })
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(cachePrefix) && key !== cacheName)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(async () =>
-      (await caches.match(event.request)) || (await caches.match('/index.html'))
-    ));
-    return;
-  }
-  event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      return cachedResponse || fetch(event.request).catch(() => {
-        return caches.match('/index.html');
-      });
-    })
-  );
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin || request.headers.has('range')) return;
+  const navigation = request.mode === 'navigate';
+  if (!navigation && !['style', 'script', 'image', 'manifest'].includes(request.destination)) return;
+  // Keep the address in the browser stable while separating CDN entries by publication.
+  if (!url.search) url.searchParams.set('build', release);
+  event.respondWith(fetch(url, {cache: 'no-cache', credentials: request.credentials}).catch(async () => {
+    const cache = await caches.open(cacheName);
+    return (await cache.match(request)) || (navigation && await cache.match('/')) || Response.error();
+  }));
 });
