@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Deygo Josy</title><meta name="description" content="Retrouvez les concerts et contactez le booking de Deygo Josy."><link rel="canonical" href="https://deygojosy.com{{ page.url }}">
+<meta property="og:title" content="{{ page.title | escape }} · Deygo Josy"><meta property="og:image" content="https://deygojosy.com{{ page.poster | default: "/images/galerie-1.webp" | escape }}">
+<link rel="icon" href="/images/favicon.webp"><link rel="stylesheet" href="/artiste.css"></head>
+<body><header><a class="brand" href="/">DEYGO JOSY</a><nav aria-label="Navigation principale"><a href="/">Accueil</a><a href="/musique/">Musique</a><a href="/concerts/">Concerts</a><a href="/epk.html">Presse</a><a href="/#booking">Booking</a></nav></header><main>
+<a href="/concerts/">Tous les concerts</a>
+<h1>{{ page.title | escape }}</h1>
+{% if page.poster %}<img style="max-width:min(100%,32rem)" src="{{ page.poster | escape }}" alt="Affiche de {{ page.title | escape }}">{% endif %}
+<p>{{ page.venue | escape }} · {{ page.city | escape }}</p>
+<p><time datetime="{{ page.start | escape }}">{{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }} à {{ page.start | slice: 11,5 }} (heure locale)</time></p>
+{% if page.tickets %}<a class="button" href="{{ page.tickets | escape }}">Billetterie</a>{% endif %}
+<button hidden id="calendar" data-location="{{ page.venue | escape }}, {{ page.city | escape }}">Ajouter à mon calendrier</button>
+<script src="/concert.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer></body></html>

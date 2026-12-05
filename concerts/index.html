@@ -1,9 +1,15 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concerts · Deygo Josy</title><meta name="description" content="Retrouvez les concerts et contactez le booking de Deygo Josy."><link rel="canonical" href="https://deygojosy.com/concerts/">
 <meta property="og:title" content="Concerts · Deygo Josy"><meta property="og:image" content="https://deygojosy.com/images/galerie-1.webp">
 <link rel="icon" href="/images/favicon.webp"><link rel="stylesheet" href="/artiste.css"></head>
-<body><header><a class="brand" href="/">DEYGO JOSY</a><nav aria-label="Navigation principale"><a href="/">Accueil</a><a href="/musique/">Musique</a><a href="/concerts/">Concerts</a><a href="/epk.html">Presse</a><a href="/#booking">Booking</a></nav></header><main><div class="live"><img src="/images/galerie-1.webp" alt="Deygo Josy sur scène"><h1>Concerts</h1></div><h2>Agenda</h2><a class="bit-widget-initializer" href="https://www.bandsintown.com/search?searchTerm=Deygo%20Josy"
+<body><header><a class="brand" href="/">DEYGO JOSY</a><nav aria-label="Navigation principale"><a href="/">Accueil</a><a href="/musique/">Musique</a><a href="/concerts/">Concerts</a><a href="/epk.html">Presse</a><a href="/#booking">Booking</a></nav></header><main><div class="live"><img src="/images/galerie-1.webp" alt="Deygo Josy sur scène"><h1>Concerts</h1></div><h2>Agenda</h2>
+{% assign shows = site.concerts | sort: 'start' %}{% for show in shows %}
+<article><a href="{{ show.url }}"><h3>{{ show.title | escape }}</h3></a><p>{{ show.start | slice: 8,2 }}/{{ show.start | slice: 5,2 }}/{{ show.start | slice: 0,4 }} · {{ show.venue | escape }} · {{ show.city | escape }}</p></article>
+{% endfor %}<a class="bit-widget-initializer" href="https://www.bandsintown.com/search?searchTerm=Deygo%20Josy"
                        data-artist-name="Deygo Josy" 
                        data-background-color="transparent" 
                        data-separator-color="rgba(255, 255, 255, 0.08)" 

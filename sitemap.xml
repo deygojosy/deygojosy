@@ -12,4 +12,5 @@ layout: null
    <url><loc>https://deygojosy.com/musique/</loc></url>
    <url><loc>https://deygojosy.com/concerts/</loc></url>
 {% for entry in site.sorties %}<url><loc>https://deygojosy.com{{ entry.url }}</loc></url>{% endfor %}
+{% for show in site.concerts %}<url><loc>https://deygojosy.com{{ show.url }}</loc></url>{% endfor %}
 </urlset>

@@ -2,6 +2,8 @@
 layout: null
 ---
 <!DOCTYPE html>
+{% assign featured = site.sorties | where: 'path', site.data.editorial.featured | first %}
+{% unless featured %}{% assign featured = site.sorties | sort: 'rank' | first %}{% endunless %}
 <html lang="fr" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -35,7 +37,7 @@ layout: null
 
     <!-- Favicon -->
     <link rel="icon" href="images/favicon.webp" type="image/webp">
-    <link rel="apple-touch-icon" href="images/favicon.webp">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.webp">
 
     <!-- Configuration PWA -->
     <link rel="manifest" href="manifest.json">
@@ -220,7 +222,7 @@ layout: null
 
             <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
                 <ul class="nav-list">
-                    <li><a href="#sinno" class="nav-link">Sinno</a></li>
+                    <li><a href="#sinno" class="nav-link">À la une</a></li>
                     <li><a href="/musique/" class="nav-link">Musique</a></li>
                     <li><a href="#univers" class="nav-link">Univers</a></li>
                     <li><a href="#galerie" class="nav-link">Galerie</a></li>
@@ -237,48 +239,33 @@ layout: null
         <!-- 1. HERO SECTION -->
         <section id="accueil" class="hero">
             <div class="hero-background">
-                <img src="images/background.webp" alt="Deygo Josy en portrait sombre" class="hero-img" loading="eager">
+                <img srcset="/images/apercus/background.webp 840w, /images/background.webp 1800w" sizes="100vw" src="images/background.webp" alt="Deygo Josy en portrait sombre" class="hero-img" loading="eager">
                 <div class="hero-vignette"></div>
             </div>
             <div class="hero-content fade-up">
                 <h1 class="hero-title">DEYGO JOSY</h1>
                 <p class="hero-subtitle">L'identité du rap Foutanké</p>
                 <div class="hero-actions">
-                    <a href="https://share.amuse.io/album/deygo-josy-sinno" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Écouter SINNO</a>
+                    <a href="{{ featured.url | default: '/musique/' }}" class="btn btn-primary">Découvrir {{ featured.title | default: 'la musique' | escape }}</a>
                     <a href="{{ site.data.editorial.clip_url | escape }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{{ site.data.editorial.clip_label | escape }}</a>
                     <a href="/epk.html" class="btn btn-text">Espace Pro</a>
                 </div>
             </div>
         </section>
 
-        <!-- 2. PROJET CENTRAL : SINNO -->
+        {% if featured %}
         <section id="sinno" class="section-padding focus-project">
-            <div class="container layout-split">
-                <div class="project-visual fade-up">
-                    <div class="vinyl-wrapper">
-                        <img src="images/album-cover.webp" alt="Pochette du projet SINNO de Deygo Josy" class="cover-art">
-                    </div>
-                </div>
-                <div class="project-info fade-up" style="transition-delay: 0.2s;">
-                    <span class="section-label">Le nouveau projet</span>
-                    <h2>SINNO</h2>
-                    <p class="editorial-text">
-                        Une transition majeure vers une exposition internationale. SINNO est l'essence même de la vision de Deygo Josy : un rap enraciné, technique et sans compromis.
-                    </p>
-                    <div class="tracklist-preview">
-                        <span class="track-item">01. Sinno</span><br>
-                        <span class="track-item">02. Hello Hello</span><br>
-                        <span class="track-item">03. Ndiadene Fouta</span><br>
-                        <span class="track-item">04. Etoile</span><br>
-                        <span class="track-item">05. Sorry Love</span><br>
-                        <span class="track-item">06. Code Phare</span>
-                    </div>
-                    <div class="streaming-platforms" style="margin-top: 1.5rem;">
-                        <a href="https://share.amuse.io/album/deygo-josy-sinno" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">▶ Écouter tout le projet</a>
-                    </div>
-                </div>
+          <div class="container layout-split">
+            <a class="vinyl-wrapper" href="{{ featured.url }}"><img class="cover-art" loading="lazy" src="{{ site.data.apercus[featured.cover] | default: featured.cover | escape }}" alt="Pochette de {{ featured.title | escape }}"></a>
+            <div class="project-info"><span class="section-label">Sortie à la une</span>
+              <h2>{{ featured.title | escape }}</h2>
+              {% if featured.summary %}<p class="editorial-text">{{ featured.summary | escape }}</p>{% endif %}
+              {% if featured.tracks %}<ol>{% for track in featured.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol>{% endif %}
+              <a class="btn btn-primary" href="{{ featured.link | escape }}">{{ featured.button | default: 'Écouter' | escape }}</a>
+              <a class="btn btn-text" href="{{ featured.url }}">Découvrir la sortie</a>
             </div>
-        </section>
+          </div>
+        </section>{% endif %}
 
         <!-- 3. DISCOGRAPHIE -->
         <section id="discographie" class="section-padding bg-alt">
@@ -290,7 +277,7 @@ layout: null
                 
                 <div class="disco-grid">
                     <article class="disco-card fade-up">
-                        <img src="images/vaccin.webp" alt="Pochette Album VACCIN" class="disco-cover" loading="lazy">
+                        <img src="/images/apercus/vaccin.webp" alt="Pochette Album VACCIN" class="disco-cover" loading="lazy">
                         <div class="disco-meta">
                             <span class="disco-year">2022</span>
                             <span class="disco-type">Album</span>
@@ -300,7 +287,7 @@ layout: null
                     </article>
 
                     <article class="disco-card fade-up" style="transition-delay: 0.1s;">
-                        <img src="images/fans.webp" alt="Pochette Single Fans" class="disco-cover" loading="lazy">
+                        <img src="/images/apercus/fans.webp" alt="Pochette Single Fans" class="disco-cover" loading="lazy">
                         <div class="disco-meta">
                             <span class="disco-year">Single</span>
                         </div>
@@ -309,7 +296,7 @@ layout: null
                     </article>
 
                     <article class="disco-card fade-up" style="transition-delay: 0.2s;">
-                        <img src="images/venom1.webp" alt="Pochette Single VENOM I" class="disco-cover" loading="lazy">
+                        <img src="/images/apercus/venom1.webp" alt="Pochette Single VENOM I" class="disco-cover" loading="lazy">
                         <div class="disco-meta">
                             <span class="disco-year">2024</span>
                             <span class="disco-type">Single</span>
@@ -319,7 +306,7 @@ layout: null
                     </article>
 
                     <article class="disco-card fade-up" style="transition-delay: 0.3s;">
-                        <img src="images/halloween.webp" alt="Pochette Single Halloween" class="disco-cover" loading="lazy">
+                        <img src="/images/apercus/halloween.webp" alt="Pochette Single Halloween" class="disco-cover" loading="lazy">
                         <div class="disco-meta">
                             <span class="disco-year">2024</span>
                             <span class="disco-type">Single</span>
@@ -329,7 +316,7 @@ layout: null
                     </article>
 
                     <article class="disco-card fade-up" style="transition-delay: 0.4s;">
-                        <img src="images/venom2.webp" alt="Pochette Single VENOM II" class="disco-cover" loading="lazy">
+                        <img src="/images/apercus/venom2.webp" alt="Pochette Single VENOM II" class="disco-cover" loading="lazy">
                         <div class="disco-meta">
                             <span class="disco-year">2025</span>
                             <span class="disco-type">Single</span>
@@ -403,7 +390,7 @@ layout: null
                     <!-- NOUVELLE CARTE "221" -->
                     <article class="news-card">
                         <div class="news-visual">
-                            <img src="images/221.webp" alt="Visuel du single 221" loading="lazy" style="aspect-ratio: 16/9; object-fit: cover;">
+                            <img src="/images/apercus/221.webp" alt="Visuel du single 221" loading="lazy" style="aspect-ratio: 16/9; object-fit: cover;">
                         </div>
                         <div class="news-content">
                             <span class="section-label" style="color: #C5A059;">Sortie Clip</span>
@@ -419,7 +406,7 @@ layout: null
                     <!-- ANCIENNE CARTE "SINNO" -->
                     <article class="news-card">
                         <div class="news-visual">
-                            <img src="images/album-cover.webp" alt="Pochette SINNO" loading="lazy">
+                            <img src="/images/apercus/album-cover.webp" alt="Pochette SINNO" loading="lazy">
                         </div>
                         <div class="news-content">
                             <span class="section-label">Sortie Événement</span>
@@ -440,7 +427,8 @@ layout: null
             <div class="container">
                 <div class="section-header fade-up">
                     <h2>Live & Tournées</h2>
-                    <p>Retrouvez les dates de Deygo Josy sur Bandsintown.</p>
+                    <p>Retrouvez les dates de Deygo Josy sur scène.</p>
+                    <a class="btn btn-text" href="/concerts/">Voir l’agenda complet</a>
                 </div>
                 
                 <div class="concerts-container fade-up" style="max-width: 800px; margin: 0 auto;">
@@ -568,7 +556,7 @@ layout: null
                 <div class="footer-links">
                     <h3>Navigation</h3>
                     <ul aria-label="Liens du pied de page">
-                        <li><a href="#sinno">Sinno</a></li>
+                        <li><a href="#sinno">À la une</a></li>
                         <li><a href="/musique/">Discographie</a></li>
                         <li><a href="#univers">Univers</a></li>
                         <li><a href="/epk.html">Espace Pro</a></li>

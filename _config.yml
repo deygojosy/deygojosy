@@ -2,9 +2,17 @@ collections:
   sorties:
     output: true
     permalink: /musique/:name/
+  concerts:
+    output: true
+    permalink: /concerts/:name/
 defaults:
 - scope:
     path: ''
     type: sorties
   values:
     layout: sortie
+- scope:
+    path: ''
+    type: concerts
+  values:
+    layout: concert
