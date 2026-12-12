@@ -8,7 +8,7 @@
 <h1>{{ page.title | escape }}</h1>
 {% if page.poster %}<img style="max-width:min(100%,32rem)" src="{{ page.poster | escape }}" alt="Affiche de {{ page.title | escape }}">{% endif %}
 <p>{{ page.venue | escape }} · {{ page.city | escape }}</p>
-<p><time datetime="{{ page.start | escape }}">{{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }} à {{ page.start | slice: 11,5 }} (heure locale)</time></p>
+<p><time datetime="{{ page.start | escape }}">{{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains "T" %} à {{ page.start | slice: 11,5 }} (heure locale){% else %} · Horaire à confirmer{% endif %}</time></p>
 {% if page.tickets %}<a class="button" href="{{ page.tickets | escape }}">Billetterie</a>{% endif %}
 <button hidden id="calendar" data-location="{{ page.venue | escape }}, {{ page.city | escape }}">Ajouter à mon calendrier</button>
 <script src="/concert.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer></body></html>

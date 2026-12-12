@@ -1,5 +1,6 @@
 const calendar = document.querySelector('#calendar');
-const concertStart = new Date(document.querySelector('time').dateTime);
+const start = document.querySelector('time').dateTime;
+const concertStart = new Date(start);
 const canonical = document.querySelector('[rel="canonical"]').href;
 
 function calendarTime(date) {
@@ -31,7 +32,7 @@ if (!Number.isNaN(concertStart.getTime())) {
         const lines = [
             'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Deygo Josy//Concerts//FR',
             'BEGIN:VEVENT', 'UID:' + canonical, 'DTSTAMP:' + calendarTime(new Date()),
-            'DTSTART:' + calendarTime(concertStart),
+            start.length === 10 ? 'DTSTART;VALUE=DATE:' + start.replace(/-/g, '') : 'DTSTART:' + calendarTime(concertStart),
             'SUMMARY:' + calendarText(document.querySelector('h1').textContent),
             'LOCATION:' + calendarText(calendar.dataset.location), 'URL:' + canonical,
             'END:VEVENT', 'END:VCALENDAR'

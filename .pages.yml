@@ -94,12 +94,12 @@ content:
     type: string
     required: true
   - name: start
-    label: Début avec fuseau (ex. 2027-01-30T20:30:00+00:00)
+    label: Date ou début avec fuseau
     type: string
     required: true
     pattern:
-      regex: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$
-      message: Indiquez la date, l’heure et le décalage UTC.
+      regex: ^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2}))?$
+      message: Exemple de date seule ou avec horaire précis — 2026-12-24 ou 2026-12-24T20:30:00+00:00.
   - name: venue
     label: Salle ou lieu
     type: string
