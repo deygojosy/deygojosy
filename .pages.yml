@@ -108,6 +108,9 @@ content:
     label: Ville
     type: string
     required: true
+  - name: summary
+    label: Courte description
+    type: text
   - name: poster
     label: Affiche
     type: image

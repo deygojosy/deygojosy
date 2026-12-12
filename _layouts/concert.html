@@ -7,6 +7,7 @@
 <a href="/concerts/">Tous les concerts</a>
 <h1>{{ page.title | escape }}</h1>
 {% if page.poster %}<img style="max-width:min(100%,32rem)" src="{{ page.poster | escape }}" alt="Affiche de {{ page.title | escape }}">{% endif %}
+{% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
 <p>{{ page.venue | escape }} · {{ page.city | escape }}</p>
 <p><time datetime="{{ page.start | escape }}">{{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains "T" %} à {{ page.start | slice: 11,5 }} (heure locale){% else %} · Horaire à confirmer{% endif %}</time></p>
 {% if page.tickets %}<a class="button" href="{{ page.tickets | escape }}">Billetterie</a>{% endif %}
