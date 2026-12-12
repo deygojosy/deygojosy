@@ -145,44 +145,6 @@ layout: null
     
     <!-- Effets d'animations Premium V2 (Visibles et Automatiques) -->
     <style>
-        /* 1. EFFET TEXTE HERO : Balayage lumineux or/blanc continu */
-        .hero-title {
-            background: linear-gradient(90deg, #ffffff 0%, #C5A059 50%, #ffffff 100%);
-            background-size: 200% auto;
-            color: #000;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shineText 3s linear infinite;
-        }
-        @keyframes shineText {
-            to { background-position: 200% center; }
-        }
-        
-        .hero-subtitle {
-            animation: pulseText 3s ease-in-out infinite;
-        }
-        @keyframes pulseText {
-            0%, 100% { color: #ffffff; letter-spacing: 0px; text-shadow: 0 0 0px transparent; }
-            50% { color: #C5A059; letter-spacing: 2px; text-shadow: 0 0 15px rgba(197, 160, 89, 0.5); }
-        }
-
-        /* 2. EFFET PORTRAIT (UNIVERS) : Lévitation et aura dorée perpétuelles */
-        .portrait-frame {
-            border-radius: 8px;
-            animation: floatMagic 5s ease-in-out infinite;
-        }
-        @keyframes floatMagic {
-            0%, 100% { 
-                transform: translateY(0px); 
-                box-shadow: 0 5px 15px rgba(197, 160, 89, 0.2); 
-            }
-            50% { 
-                transform: translateY(-20px); /* L'image monte toute seule */
-                box-shadow: 0 30px 60px rgba(197, 160, 89, 0.6); /* Grande aura dorée */
-            }
-        }
-
         /* 3. EFFET ACTUALITÉS : Hover plus marqué et réactif */
         .news-visual {
             overflow: hidden;
@@ -239,20 +201,32 @@ layout: null
         <!-- 1. HERO SECTION -->
         <section id="accueil" class="hero">
             <div class="hero-background">
-                <img srcset="/images/apercus/background.webp 840w, /images/background.webp 1800w" sizes="100vw" src="images/background.webp" alt="Deygo Josy en portrait sombre" class="hero-img" loading="eager">
+                <img src="/images/apercus/portrait-micro.webp" alt="Deygo Josy au micro" class="hero-img" fetchpriority="high">
                 <div class="hero-vignette"></div>
             </div>
-            <div class="hero-content fade-up">
+            <div class="hero-content">
                 <h1 class="hero-title">DEYGO JOSY</h1>
                 <p class="hero-subtitle">L'identité du rap Foutanké</p>
                 <div class="hero-actions">
-                    <a href="{{ featured.url | default: '/musique/' }}" class="btn btn-primary">Découvrir {{ featured.title | default: 'la musique' | escape }}</a>
+                    <a href="{{ featured.link | default: '/musique/' }}" class="btn btn-primary">Écouter {{ featured.title | default: 'la musique' | escape }}</a>
                     <a href="{{ site.data.editorial.clip_url | escape }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{{ site.data.editorial.clip_label | escape }}</a>
-                    <a href="/epk.html" class="btn btn-text">Espace Pro</a>
                 </div>
             </div>
         </section>
 
+        {% if site.concerts.size > 0 %}
+        <aside class="next-show" aria-label="Prochain concert" hidden>
+          {% for show in site.concerts %}
+          <article hidden data-show-start="{{ show.start | escape }}">
+            {% if show.poster %}<img loading="lazy" src="{{ show.poster | escape }}" alt="Affiche de {{ show.title | escape }}">{% endif %}
+            <div><span class="section-label">Prochain concert</span>
+            <h2>{{ show.city | escape }}</h2>
+            <p><time datetime="{{ show.start | escape }}">{{ show.start | slice: 8,2 }}/{{ show.start | slice: 5,2 }}/{{ show.start | slice: 0,4 }}</time> · {{ show.venue | escape }}</p>
+            <a class="btn btn-outline" href="{{ show.url }}">Voir le concert</a></div>
+          </article>
+          {% endfor %}
+        </aside>
+        {% endif %}
         {% if featured %}
         <section id="sinno" class="section-padding focus-project">
           <div class="container layout-split">
@@ -350,8 +324,8 @@ layout: null
         <section id="galerie" class="section-padding bg-alt">
             <div class="container">
                 <div class="section-header fade-up">
-                    <h2>Vision Visuelle</h2>
-                    <p>Clips officiels et archives photographiques.</p>
+                    <h2>Sur scène et dans les clips</h2>
+                    <p>Du micro aux décors de tournage, quelques images des archives de Deygo Josy.</p>
                 </div>
                 
                 <div class="video-showcase fade-up">
@@ -362,18 +336,11 @@ layout: null
 
                 <p class="swipe-indicator fade-up" aria-hidden="true">Glissez pour voir ➔</p>
                 <div class="gallery-grid fade-up">
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-1.webp" alt="Concert Deygo Josy 1" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-2.webp" alt="Concert Deygo Josy 2" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-3.webp" alt="Concert Deygo Josy 3" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-4.webp" alt="Concert Deygo Josy 4" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-5.webp" alt="Concert Deygo Josy 5" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-6.webp" alt="Concert Deygo Josy 6" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-7.webp" alt="Concert Deygo Josy 7" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-8.webp" alt="Concert Deygo Josy 8" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-9.webp" alt="Concert Deygo Josy 9" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-10.webp" alt="Concert Deygo Josy 10" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-11.webp" alt="Concert Deygo Josy 11" loading="lazy"></div>
-                    <div class="gallery-item" tabindex="0"><img src="images/galerie-12.webp" alt="Concert Deygo Josy 12" loading="lazy"></div>
+                    <figure class="gallery-item"><button type="button" aria-label="Agrandir la photo"><img src="images/galerie-11.webp" alt="Sous les projecteurs, veste bleue et micro en main." loading="lazy"></button><figcaption>Sous les projecteurs, veste bleue et micro en main.</figcaption></figure>
+                    <figure class="gallery-item"><button type="button" aria-label="Agrandir la photo"><img src="images/galerie-12.webp" alt="La scène vue de dos, sous les lumières de la nuit." loading="lazy"></button><figcaption>La scène vue de dos, sous les lumières de la nuit.</figcaption></figure>
+                    <figure class="gallery-item"><button type="button" aria-label="Agrandir la photo"><img src="images/galerie-5.webp" alt="Face à la caméra, au bord de l’eau." loading="lazy"></button><figcaption>Face à la caméra, au bord de l’eau.</figcaption></figure>
+                    <figure class="gallery-item"><button type="button" aria-label="Agrandir la photo"><img src="images/galerie-8.webp" alt="Dernière lumière sur la plage, de dos face aux vagues." loading="lazy"></button><figcaption>Dernière lumière sur la plage, de dos face aux vagues.</figcaption></figure>
+                    <figure class="gallery-item"><button type="button" aria-label="Agrandir la photo"><img src="images/galerie-10.webp" alt="Un duo dans un décor aux lumières rouges et bleues." loading="lazy"></button><figcaption>Un duo dans un décor aux lumières rouges et bleues.</figcaption></figure>
                 </div>
             </div>
         </section>

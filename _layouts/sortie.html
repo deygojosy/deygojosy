@@ -10,6 +10,7 @@
 <h1>{{ page.title | escape }}</h1>
 {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
 {% if page.tracks %}<h2>Dans le projet</h2><ol>{% for track in page.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol>{% endif %}
+{% if page.credit %}<p><small>{{ page.credit | escape }}</small></p>{% endif %}
 {% if page.video %}<button id="play" data-video="{{ page.video | escape }}" hidden>Lire le clip ici</button>{% endif %}
 <a class="button" href="{{ page.link | escape }}">{{ page.button | default: 'Choisir ma plateforme' | escape }}</a>
 <button hidden id="share">Partager</button><p role="status" id="status"></p></div></article>

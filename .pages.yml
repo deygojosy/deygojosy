@@ -40,6 +40,9 @@ content:
     label: Texte du bouton
     type: string
     default: Choisir ma plateforme
+  - name: credit
+    label: Crédit du disque
+    type: string
   - name: rank
     label: Position dans la discographie
     type: number

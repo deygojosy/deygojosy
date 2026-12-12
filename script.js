@@ -119,6 +119,7 @@ const LightboxManager = {
     },
     showImg(index) {
         this.lbImg.src = this.items[index].src;
+        this.lbImg.alt = this.items[index].alt;
         this.currentIndex = index;
     },
     bindEvents() {
@@ -163,3 +164,27 @@ const FooterManager = {
         }
     }
 };
+
+// Select the next concert on each visit, including after a cached page is restored.
+const concertBanner = document.querySelector('.next-show');
+if (concertBanner) {
+    const shows = Array.from(concertBanner.querySelectorAll('[data-show-start]'), card => {
+        const start = card.dataset.showStart;
+        const date = start.slice(0, 10);
+        const offset = start.length > 10 ? start.slice(19) : 'Z';
+        const time = card.querySelector('time');
+        const day = new Date(date + 'T12:00:00Z');
+        time.textContent = day.toLocaleDateString('fr-FR', {day:'numeric', month:'long', timeZone:'UTC'})
+            + (start.length > 10 ? ' · ' + start.slice(11,16).replace(':',' h ') : '');
+        return {card, start: Date.parse(start), end: Date.parse(date + 'T23:59:59.999' + offset)};
+    }).sort((a,b) => a.start - b.start);
+    function refreshConcert() {
+        const next = shows.find(show => show.end >= Date.now());
+        for (const show of shows) show.card.hidden = show !== next;
+        concertBanner.hidden = !next;
+    }
+    refreshConcert();
+    window.addEventListener('pageshow', refreshConcert);
+    document.addEventListener('visibilitychange', refreshConcert);
+    window.setInterval(refreshConcert, 60000);
+}
