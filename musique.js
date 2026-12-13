@@ -25,18 +25,3 @@ if (share && (navigator.share || navigator.clipboard)) {
         }
     });
 }
-const play = document.querySelector('#play');
-if (play && /^[a-zA-Z0-9_-]{11}$/.test(play.dataset.video)) {
-    play.hidden = false;
-    play.addEventListener('click', () => {
-        const video = document.createElement('iframe');
-        video.src = `https://www.youtube-nocookie.com/embed/${play.dataset.video}?autoplay=1`;
-        video.title = 'Deygo Josy – 221';
-        video.allow = 'autoplay; encrypted-media; picture-in-picture';
-        video.allowFullscreen = true;
-        document.querySelector('#player').append(video);
-        play.hidden = true;
-        video.focus();
-        video.scrollIntoView({block: 'center'});
-    });
-}

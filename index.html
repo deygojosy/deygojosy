@@ -209,7 +209,7 @@ layout: null
                 <p class="hero-subtitle">L'identité du rap Foutanké</p>
                 <div class="hero-actions">
                     <a data-event="listen_platform" href="{{ featured.link | default: '/musique/' }}" class="btn btn-primary">Écouter {{ featured.title | default: 'la musique' | escape }}</a>
-                    <a href="{{ site.data.editorial.clip_url | escape }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{{ site.data.editorial.clip_label | escape }}</a>
+                    <a href="{{ site.data.editorial.clip_url | escape }}" data-clip data-event="open_clip" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{{ site.data.editorial.clip_label | escape }}</a>
                 </div>
             </div>
         </section>
@@ -254,7 +254,7 @@ layout: null
                     {% assign entry = releases | where: 'title', name | first %}
                     {% if entry %}
                     <article class="disco-card fade-up">
-                        <a class="discovery-play" data-album="{{ entry.deezer_album | escape }}" data-title="{{ entry.title | escape }}" href="{{ entry.url }}" aria-label="Écouter {{ entry.title | escape }}"><img src="{{ site.data.apercus[entry.cover] | default: entry.cover | escape }}" alt="" class="disco-cover" loading="lazy"></a>
+                        <a class="discovery-play" data-event="listen_player" data-album="{{ entry.deezer_album | escape }}" data-title="{{ entry.title | escape }}" href="{{ entry.url }}" aria-label="Écouter {{ entry.title | escape }}"><img src="{{ site.data.apercus[entry.cover] | default: entry.cover | escape }}" alt="" class="disco-cover" loading="lazy"></a>
                         <h3 class="disco-title">{{ entry.title | escape }}</h3>
                         <p>{% case name %}{% when '221' %}Du rap en solo, aux couleurs du Sénégal.{% when 'SINNO' %}Sept morceaux pour entrer dans mon univers, de « Sinno » à « Mbiir Thiagal Bawdi ».{% else %}Retrouve-moi avec Josy Family sur notre album collectif.{% endcase %}</p>
                         {% include ecoute.html release=entry %}
@@ -301,10 +301,11 @@ layout: null
                     <p>Du micro aux décors de tournage, quelques images des archives de Deygo Josy.</p>
                 </div>
                 
-                <div class="video-showcase fade-up">
-                    <div class="video-container">
-                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/QknBESlMKNU" title="Clip Officiel Deygo Josy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius: var(--radius-sm);"></iframe>
-                    </div>
+                <div class="video-showcase fade-up" id="a-voir">
+                    <h3>À voir · 221</h3>
+                    <a class="clip-cover" href="https://www.youtube.com/watch?v=10MkzSSyrkg" data-clip data-event="open_clip"><img src="/images/221.webp" alt="" loading="lazy"><span>▶ Voir le clip officiel</span></a>
+                    <div id="player"></div>
+                    <a class="btn btn-text" data-clip data-event="open_clip" href="https://www.youtube.com/watch?v=QknBESlMKNU">Voir le clip d’archives</a>
                 </div>
 
                 <p class="swipe-indicator fade-up" aria-hidden="true">Glissez pour voir ➔</p>
@@ -338,7 +339,7 @@ layout: null
                             <p>Suite à la sortie récente du rappeur mauritanien Roi Hems ciblant le niveau du rap sénégalais, Deygo Josy prend la parole pour défendre les couleurs du Galsen. Une réponse purement artistique, technique et assumée.</p>
                             <p style="font-size: 0.85rem; opacity: 0.6; font-style: italic; margin-top: 15px; margin-bottom: 15px;">Publié le 5 septembre 2026</p>
                             <div class="news-actions">
-                                <a href="https://www.youtube.com/watch?v=10MkzSSyrkg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Voir le clip</a>
+                                <a href="https://www.youtube.com/watch?v=10MkzSSyrkg" data-clip data-event="open_clip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Voir le clip</a>
                             </div>
                         </div>
                     </article>

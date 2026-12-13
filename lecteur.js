@@ -90,15 +90,19 @@
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== site.contentWindow) return;
     const data = event.data;
+    if (data?.action === 'deygo-clip') stopAudio();
     if (data?.action === 'deygo-ecoute' && /^\d+$/.test(data.album) && typeof data.title === 'string') {
       selectAlbum(data.album, data.title, data.track);
     }
   });
   toggle.addEventListener('click', () => expand(widget.hidden));
-  document.querySelector('#close').addEventListener('click', () => {
+  function stopAudio() {
     widget.replaceChildren();
     currentAlbum = null;
     dock.hidden = true;
+  }
+  document.querySelector('#close').addEventListener('click', () => {
+    stopAudio();
     site.focus();
   });
 

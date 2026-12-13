@@ -16,7 +16,7 @@
 </div>{% endif %}
 {% if page.tracks %}<h2>Dans le projet</h2><ol>{% for track in page.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol>{% endif %}
 {% if page.credit %}<p><small>{{ page.credit | escape }}</small></p>{% endif %}
-{% if page.video %}<button id="play" data-video="{{ page.video | escape }}" hidden>Lire le clip ici</button>{% endif %}
+{% if page.video %}<a class="button" data-clip data-event="open_clip" href="https://www.youtube.com/watch?v={{ page.video | escape }}">Voir le clip ici</a>{% endif %}
 <a class="button" data-event="listen_platform" href="{{ page.link | escape }}">{{ page.button | default: 'Choisir ma plateforme' | escape }}</a>
 <button hidden id="share">Partager</button><p role="status" id="status"></p></div></article>
 <div id="player"></div>{% assign related = site.sorties | sort: 'rank' %}{% for entry in related %}{% if entry.url != page.url %}<a href="{{ entry.url }}">Découvrir aussi · {{ entry.title | escape }}</a>{% break %}{% endif %}{% endfor %}

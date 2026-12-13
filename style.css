@@ -258,3 +258,9 @@ ul { list-style: none; }
 .hero-actions .btn {padding:.7rem 1rem}
 .next-show {padding:1rem 5vw}
 }
+
+.clip-cover {display:block;position:relative;max-width:34rem;margin:1rem auto;color:white}
+.clip-cover img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-sm)}
+.clip-cover span {position:absolute;bottom:.8rem;left:.8rem;padding:.6rem 1rem;background:#171419;border-radius:.25rem}
+.video-showcase #player iframe {display:block;width:100%;aspect-ratio:16/9;border:0}
+.video-showcase:has(#player iframe) .clip-cover {display:none}

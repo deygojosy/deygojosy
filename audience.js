@@ -34,6 +34,13 @@
     banner.querySelector('#decline-cookies').addEventListener('click', () => choose('declined'));
     document.addEventListener('click', event => {
         const action = event.target.closest('[data-event]');
-        if (enabled && action) tag('event', action.dataset.event);
+        if (!enabled || !action) return;
+        const album = action.closest('[data-album]')?.dataset.album;
+        const params = {};
+        if (album) params.album_id = album;
+        if (action instanceof HTMLAnchorElement && action.hostname !== location.hostname) {
+            params.link_domain = action.hostname;
+        }
+        tag('event', action.dataset.event, params);
     }, true);
 })();
