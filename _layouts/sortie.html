@@ -20,4 +20,4 @@
 <a class="button" data-event="listen_platform" href="{{ page.link | escape }}">{{ page.button | default: 'Choisir ma plateforme' | escape }}</a>
 <button hidden id="share">Partager</button><p role="status" id="status"></p></div></article>
 <div id="player"></div>{% assign related = site.sorties | sort: 'rank' %}{% for entry in related %}{% if entry.url != page.url %}<a href="{{ entry.url }}">Découvrir aussi · {{ entry.title | escape }}</a>{% break %}{% endif %}{% endfor %}
-<script src="/musique.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>{% include audience.html %}</body></html>
+<script src="/ecoute.js?v={{ site.time | date: '%s' }}" defer></script><script src="/musique.js?v={{ site.time | date: '%s' }}" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>{% include audience.html %}</body></html>

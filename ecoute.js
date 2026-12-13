@@ -1,23 +1,28 @@
 (() => {
-  const players = document.querySelectorAll('.inline-listen');
-  for (const player of players) {
-    player.addEventListener('toggle', () => {
-      if (!player.open) {
-        player.querySelector('iframe')?.remove();
-        return;
-      }
-      for (const other of players) {
-        if (other !== player) other.open = false;
-      }
-      if (player.querySelector('iframe') || !/^\d+$/.test(player.dataset.album)) return;
-      const frame = document.createElement('iframe');
-      frame.title = 'Lecteur Deezer · ' + player.dataset.title;
-      frame.width = '100%';
-      frame.height = '360';
-      frame.style.cssText = 'display:block;border:0;border-radius:10px;margin:.75rem 0';
-      frame.allow = 'autoplay; encrypted-media';
-      frame.src = 'https://widget.deezer.com/widget/dark/album/' + player.dataset.album + '?tracklist=true';
-      player.querySelector('summary').after(frame);
+  function openPlayer(album, title) {
+    if (!/^\d+$/.test(album)) return;
+    if (window.parent !== window) {
+      window.parent.postMessage({action: 'deygo-ecoute', album, title}, location.origin);
+      return;
+    }
+    const options = new URLSearchParams({
+      page: location.pathname + location.search + location.hash,
+      album, title, scroll: String(Math.round(scrollY))
+    });
+    location.replace('/lecteur.html#' + options);
+  }
+
+  for (const card of document.querySelectorAll('.inline-listen')) {
+    card.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      openPlayer(card.dataset.album, card.dataset.title);
+    });
+  }
+  const button = document.querySelector('.launch-player');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      openPlayer(button.closest('.listening').dataset.album, document.querySelector('h1').textContent);
     });
   }
 })();
