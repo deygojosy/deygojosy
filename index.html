@@ -250,54 +250,15 @@ layout: null
                 </div>
                 
                 <div class="disco-grid">
+                    {% assign releases = site.sorties | sort: 'rank' %}
+                    {% for entry in releases %}
                     <article class="disco-card fade-up">
-                        <img src="/images/apercus/vaccin.webp" alt="Pochette Album VACCIN" class="disco-cover" loading="lazy">
-                        <div class="disco-meta">
-                            <span class="disco-year">2022</span>
-                            <span class="disco-type">Album</span>
-                        </div>
-                        <h3 class="disco-title">VACCIN</h3>
-                        <a href="https://share.amuse.io/album/josy-family-vaccin" target="_blank" class="btn btn-outline btn-small">Écouter</a>
+                        <a href="{{ entry.url }}"><img src="{{ site.data.apercus[entry.cover] | default: entry.cover | escape }}" alt="Pochette de {{ entry.title | escape }}" class="disco-cover" loading="lazy"></a>
+                        <div class="disco-meta"><span class="disco-type">{{ entry.kind | escape }}</span></div>
+                        <h3 class="disco-title"><a href="{{ entry.url }}">{{ entry.title | escape }}</a></h3>
+                        {% include ecoute.html release=entry %}
                     </article>
-
-                    <article class="disco-card fade-up" style="transition-delay: 0.1s;">
-                        <img src="/images/apercus/fans.webp" alt="Pochette Single Fans" class="disco-cover" loading="lazy">
-                        <div class="disco-meta">
-                            <span class="disco-year">Single</span>
-                        </div>
-                        <h3 class="disco-title">Fans</h3>
-                        <a href="https://share.amuse.io/track/deygo-josy-fans" target="_blank" class="btn btn-outline btn-small">Écouter</a>
-                    </article>
-
-                    <article class="disco-card fade-up" style="transition-delay: 0.2s;">
-                        <img src="/images/apercus/venom1.webp" alt="Pochette Single VENOM I" class="disco-cover" loading="lazy">
-                        <div class="disco-meta">
-                            <span class="disco-year">2024</span>
-                            <span class="disco-type">Single</span>
-                        </div>
-                        <h3 class="disco-title">VENOM I</h3>
-                        <a href="https://share.amuse.io/track/deygo-josy-venom" target="_blank" class="btn btn-outline btn-small">Écouter</a>
-                    </article>
-
-                    <article class="disco-card fade-up" style="transition-delay: 0.3s;">
-                        <img src="/images/apercus/halloween.webp" alt="Pochette Single Halloween" class="disco-cover" loading="lazy">
-                        <div class="disco-meta">
-                            <span class="disco-year">2024</span>
-                            <span class="disco-type">Single</span>
-                        </div>
-                        <h3 class="disco-title">Halloween</h3>
-                        <a href="https://share.amuse.io/track/deygo-josy-halloween" target="_blank" class="btn btn-outline btn-small">Écouter</a>
-                    </article>
-
-                    <article class="disco-card fade-up" style="transition-delay: 0.4s;">
-                        <img src="/images/apercus/venom2.webp" alt="Pochette Single VENOM II" class="disco-cover" loading="lazy">
-                        <div class="disco-meta">
-                            <span class="disco-year">2025</span>
-                            <span class="disco-type">Single</span>
-                        </div>
-                        <h3 class="disco-title">VENOM II</h3>
-                        <a href="https://share.amuse.io/track/deygo-josy-venom-ii" target="_blank" class="btn btn-outline btn-small">Écouter</a>
-                    </article>
+                    {% endfor %}
                 </div>
             </div>
         </section>
@@ -548,6 +509,7 @@ layout: null
     <!-- === FIN BANNIÈRE DE COOKIES === -->
 
     <!-- Fichier JS -->
+    <script src="/ecoute.js" defer></script>
     <script src="script.js"></script>
 </body>
 </html>

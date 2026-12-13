@@ -1,0 +1,6 @@
+{% if include.release.deezer_album %}
+<details class="inline-listen" data-album="{{ include.release.deezer_album | escape }}" data-title="{{ include.release.title | escape }}">
+  <summary class="btn btn-outline btn-small" data-event="listen_player">Écouter {{ include.release.title | escape }}</summary>
+  <a href="https://www.deezer.com/album/{{ include.release.deezer_album | escape }}">Ouvrir dans Deezer</a>
+</details>
+{% endif %}

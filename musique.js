@@ -4,6 +4,7 @@ if (filter) {
     filter.querySelector('select').addEventListener('change', event => {
         for (const card of document.querySelectorAll('.card')) {
             card.hidden = Boolean(event.target.value && card.dataset.kind !== event.target.value);
+            if (card.hidden) card.querySelector('details[open]')?.removeAttribute('open');
         }
     });
 }
