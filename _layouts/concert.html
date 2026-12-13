@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title | escape }} · Deygo Josy</title><meta name="description" content="Retrouvez les concerts et contactez le booking de Deygo Josy."><link rel="canonical" href="https://deygojosy.com{{ page.url }}">
+<title>{{ page.title | escape }} · Deygo Josy</title><meta name="description" content="{{ page.summary | default: page.title | escape }}"><link rel="canonical" href="https://deygojosy.com{{ page.url }}">
+<meta property="og:type" content="website"><meta property="og:url" content="https://deygojosy.com{{ page.url }}"><meta property="og:description" content="{{ page.summary | default: page.title | escape }}"><meta property="og:image:alt" content="Affiche de {{ page.title | escape }}">
 <meta property="og:title" content="{{ page.title | escape }} · Deygo Josy"><meta property="og:image" content="https://deygojosy.com{{ page.poster | default: "/images/galerie-1.webp" | escape }}">
 <link rel="icon" href="/images/favicon.webp"><link rel="stylesheet" href="/artiste.css"></head>
 <body><header><a class="brand" href="/">DEYGO JOSY</a><nav aria-label="Navigation principale"><a href="/">Accueil</a><a href="/musique/">Musique</a><a href="/concerts/">Concerts</a><a href="/epk.html">Presse</a><a href="/#booking">Booking</a></nav></header><main>
@@ -10,6 +11,18 @@
 {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
 <p>{{ page.venue | escape }} · {{ page.city | escape }}</p>
 <p><time datetime="{{ page.start | escape }}">{{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains "T" %} à {{ page.start | slice: 11,5 }} (heure locale){% else %} · Horaire à confirmer{% endif %}</time></p>
+<section class="concert-info"><h2>Infos pratiques</h2>
+<p>{{ page.access | default: 'Conditions d’entrée à confirmer.' | escape }}</p>
+{% capture destination %}{{ page.venue }}, {{ page.city }}{% endcapture %}
+<a class="button" href="{% if page.directions %}{{ page.directions | escape }}{% else %}https://www.google.com/maps/dir/?api=1&amp;destination={{ destination | strip | url_encode }}{% endif %}">Itinéraire vers le lieu</a>
 {% if page.tickets %}<a class="button" href="{{ page.tickets | escape }}">Billetterie</a>{% endif %}
 <button hidden id="calendar" data-location="{{ page.venue | escape }}, {{ page.city | escape }}">Ajouter à mon calendrier</button>
-<script src="/concert.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer></body></html>
+{% capture invitation %}{{ page.title }} · {{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains 'T' %} à {{ page.start | slice: 11,5 }}{% endif %} · {{ page.venue }}. https://deygojosy.com{{ page.url }}{% endcapture %}
+<a class="button" data-event="share_whatsapp" href="https://wa.me/?text={{ invitation | strip | url_encode }}">Partager sur WhatsApp</a>
+</section>
+{% if page.recap or page.photos or page.live_url %}
+<section class="live-memory"><h2>Retour sur le concert</h2>
+{% if page.recap %}<p>{{ page.recap | escape | newline_to_br }}</p>{% endif %}
+{% for photo in page.photos %}<a href="{{ photo | escape }}"><img loading="lazy" src="{{ photo | escape }}" alt="Photo du concert à {{ page.city | escape }} · {{ forloop.index }}"></a>{% endfor %}
+{% if page.live_url %}<p><a class="button" href="{{ page.live_url | escape }}">Voir l’extrait live</a></p>{% endif %}</section>{% endif %}
+<script src="/concert.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>{% include audience.html %}</body></html>

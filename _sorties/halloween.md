@@ -1,5 +1,6 @@
 ---
 title: Halloween
+deezer_album: '619451111'
 kind: Single
 artist: Deygo Josy
 cover: /images/halloween.webp

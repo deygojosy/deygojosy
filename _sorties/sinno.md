@@ -1,5 +1,6 @@
 ---
 title: SINNO
+deezer_album: '882288612'
 kind: Projet
 artist: Deygo Josy
 cover: /images/album-cover.webp

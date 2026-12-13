@@ -60,6 +60,12 @@ content:
     pattern:
       regex: ^[A-Za-z0-9_-]{11}$
       message: Saisissez les 11 caractères de la vidéo.
+  - name: deezer_album
+    label: Identifiant album Deezer
+    type: string
+    pattern:
+      regex: ^[0-9]+$
+      message: Identifiant numérique de la sortie sur Deezer.
 - name: editorial
   label: Accueil et dossier de presse
   type: file
@@ -119,6 +125,28 @@ content:
     type: image
   - name: tickets
     label: Lien billetterie
+    type: string
+    pattern:
+      regex: ^https://
+      message: Utilisez un lien HTTPS.
+  - name: directions
+    label: Lien vers le point d’entrée confirmé
+    type: string
+    pattern:
+      regex: ^https://
+      message: Utilisez un lien HTTPS.
+  - name: access
+    label: Tarif et conditions d’accès
+    type: text
+  - name: recap
+    label: Mot de l’artiste après le concert
+    type: text
+  - name: photos
+    label: Photos du concert
+    type: image
+    list: true
+  - name: live_url
+    label: Lien vers la vidéo live
     type: string
     pattern:
       regex: ^https://

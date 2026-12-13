@@ -1,5 +1,6 @@
 ---
 title: VACCIN
+deezer_album: '353900857'
 kind: Album
 artist: Josy Family
 cover: /images/vaccin.webp

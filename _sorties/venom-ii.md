@@ -1,5 +1,6 @@
 ---
 title: VENOM II
+deezer_album: '693297781'
 kind: Single
 artist: Deygo Josy
 cover: /images/venom2.webp

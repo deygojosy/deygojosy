@@ -9,10 +9,15 @@
 <div><small>{{ page.kind | escape }} · {{ page.artist | default: 'Deygo Josy' | escape }}</small>
 <h1>{{ page.title | escape }}</h1>
 {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+{% if page.deezer_album %}
+<div class="listening" data-album="{{ page.deezer_album | escape }}">
+<button type="button" data-event="listen_player" class="launch-player" hidden>Écouter {{ page.title | escape }} sur le site</button>
+<a href="https://www.deezer.com/album/{{ page.deezer_album | escape }}" data-event="listen_platform">Ouvrir dans Deezer</a>
+</div>{% endif %}
 {% if page.tracks %}<h2>Dans le projet</h2><ol>{% for track in page.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol>{% endif %}
 {% if page.credit %}<p><small>{{ page.credit | escape }}</small></p>{% endif %}
 {% if page.video %}<button id="play" data-video="{{ page.video | escape }}" hidden>Lire le clip ici</button>{% endif %}
-<a class="button" href="{{ page.link | escape }}">{{ page.button | default: 'Choisir ma plateforme' | escape }}</a>
+<a class="button" data-event="listen_platform" href="{{ page.link | escape }}">{{ page.button | default: 'Choisir ma plateforme' | escape }}</a>
 <button hidden id="share">Partager</button><p role="status" id="status"></p></div></article>
 <div id="player"></div>{% assign related = site.sorties | sort: 'rank' %}{% for entry in related %}{% if entry.url != page.url %}<a href="{{ entry.url }}">Découvrir aussi · {{ entry.title | escape }}</a>{% break %}{% endif %}{% endfor %}
-<script src="/musique.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer></body></html>
+<script src="/musique.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>{% include audience.html %}</body></html>

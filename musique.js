@@ -39,3 +39,17 @@ if (play && /^[a-zA-Z0-9_-]{11}$/.test(play.dataset.video)) {
         video.scrollIntoView({block: 'center'});
     });
 }
+
+const listening = document.querySelector('.listening');
+if (listening && /^\d+$/.test(listening.dataset.album)) {
+    const launch = listening.querySelector('.launch-player');
+    launch.hidden = false;
+    launch.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = 'https://widget.deezer.com/widget/dark/album/' + listening.dataset.album + '?tracklist=true';
+        frame.title = 'Lecteur Deezer · ' + document.querySelector('h1').textContent;
+        frame.allow = 'autoplay; encrypted-media';
+        launch.replaceWith(frame);
+        frame.focus();
+    }, {once: true});
+}

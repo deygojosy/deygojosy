@@ -1,0 +1,61 @@
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            max-width: 550px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transform: translateY(150%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cookie-banner[hidden] { display: none; }
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+        .cookie-banner p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #ddd;
+            flex: 1;
+            padding-right: 20px;
+            line-height: 1.4;
+        }
+        .cookie-banner a {
+            color: #C5A059;
+            text-decoration: underline;
+        }
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        @media (max-width: 600px) {
+            .cookie-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                right: 20px;
+            }
+            .cookie-banner p {
+                padding-right: 0;
+            }
+        }
+    </style>
+
+    <div id="cookie-banner" class="cookie-banner" aria-hidden="true">
+        <p>Nous utilisons des cookies pour optimiser votre navigation, mesurer notre audience et vous offrir la meilleure expérience possible. <a href="/cookies.html">En savoir plus</a>.</p>
+        <div class="cookie-buttons">
+            <button id="accept-cookies" class="btn btn-primary btn-small">Accepter</button>
+            <button id="decline-cookies" class="btn btn-outline btn-small">Refuser</button>
+        </div>
+    </div>
+
+    <script src="/audience.js" defer></script>
