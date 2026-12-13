@@ -3,12 +3,9 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-   <url>
-      <loc>https://deygojosy.com/</loc>
-      <lastmod>2026-12-04</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>1.0</priority>
-   </url>
+   <url><loc>https://deygojosy.com/</loc></url>
+   <url><loc>https://deygojosy.com/actualites/</loc></url>
+   <url><loc>https://deygojosy.com/tournee/</loc></url>
    <url><loc>https://deygojosy.com/musique/</loc></url>
    <url><loc>https://deygojosy.com/concerts/</loc></url>
 {% for entry in site.sorties %}<url><loc>https://deygojosy.com{{ entry.url }}</loc></url>{% endfor %}

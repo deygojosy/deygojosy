@@ -4,7 +4,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://deygojosy.com{{ page.url }}"><meta property="og:description" content="{{ page.summary | default: page.title | escape }}"><meta property="og:image:alt" content="Affiche de {{ page.title | escape }}">
 <meta property="og:title" content="{{ page.title | escape }} · Deygo Josy"><meta property="og:image" content="https://deygojosy.com{{ page.poster | default: "/images/galerie-1.webp" | escape }}">
 <link rel="icon" href="/images/favicon.webp"><link rel="stylesheet" href="/artiste.css"></head>
-<body><header><a class="brand" href="/">DEYGO JOSY</a><nav aria-label="Navigation principale"><a href="/">Accueil</a><a href="/musique/">Musique</a><a href="/concerts/">Concerts</a><a href="/epk.html">Presse</a><a href="/#booking">Booking</a></nav></header><main>
+<body><header><a class="brand" href="/">DEYGO JOSY</a>{% include navigation.html %}</header><main>
 <a href="/concerts/">Tous les concerts</a>
 <h1>{{ page.title | escape }}</h1>
 {% if page.poster %}<img style="max-width:min(100%,32rem)" src="{{ page.poster | escape }}" alt="Affiche de {{ page.title | escape }}">{% endif %}

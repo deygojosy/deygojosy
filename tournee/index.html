@@ -1,0 +1,12 @@
+---
+layout: rubrique
+title: Tournée
+description: Suivre Deygo Josy sur scène, consulter les dates annoncées et contacter le booking pour programmer un concert.
+---
+<p>Retrouve les étapes annoncées par Deygo Josy. Chaque fiche rassemble le lieu, l’horaire local et les informations pratiques.</p>
+<h2>Dates annoncées</h2>
+{% assign shows = site.concerts | sort: 'start' | reverse %}
+{% for show in shows %}<article><h3><a href="{{ show.url }}">{{ show.city | escape }} · {{ show.venue | escape }}</a></h3>
+<p><time datetime="{{ show.start | escape }}">{{ show.start | slice: 8,2 }}/{{ show.start | slice: 5,2 }}/{{ show.start | slice: 0,4 }}</time></p></article>{% endfor %}
+<h2>Suivre la tournée</h2><p><a href="/concerts/">Consulter l’agenda des concerts</a> ou <a href="https://www.bandsintown.com/search?searchTerm=Deygo%20Josy">suivre Deygo Josy sur Bandsintown</a>.</p>
+<h2>Programmer Deygo Josy</h2><p>Pour inviter l’artiste dans ta ville, indique la date envisagée et le lieu au management.</p><a class="button" href="/#booking">Contacter le booking</a>
