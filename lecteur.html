@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="fr">
 <head>
@@ -19,6 +22,9 @@
     button:focus-visible { outline:2px solid #ecd4a4 }
     #widget {max-width:64rem;margin:auto}
     #widget iframe {height:min(230px,35vh);border-radius:6px}
+    #sharing {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .7rem;max-width:64rem;margin:0 auto .3rem}
+    #sharing a {color:#ecd4a4}
+    #sharing select {max-width:100%;font:inherit}
     [hidden] {display:none!important}
   </style>
 </head>
@@ -26,11 +32,20 @@
   <iframe id="site" title="Site de Deygo Josy" allow="autoplay; fullscreen; web-share; clipboard-write"></iframe>
   <aside aria-label="Lecteur continu">
     <div class="bar"><strong id="title" aria-live="polite"></strong>
+      <button id="share-track" aria-label="Partager un morceau" aria-controls="sharing" aria-expanded="false" hidden>Partager</button>
       <button id="toggle" aria-controls="widget" aria-expanded="true">Réduire</button>
       <button id="close" aria-label="Fermer le lecteur et arrêter l’écoute">Fermer</button>
     </div>
+    <div id="sharing" hidden>
+      <label id="track-label">Morceau à partager <select id="track-choice"></select></label>
+      <a id="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <button id="copy-link">Copier le lien</button>
+      <button id="native-share" hidden>Autres options</button>
+      <span id="feedback" role="status"></span>
+    </div>
     <div id="widget"></div>
   </aside>
-  <script src="/lecteur.js"></script>
+  <script type="application/json" id="catalog">{{ site.data.pistes | jsonify }}</script>
+  <script src="/lecteur.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

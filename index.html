@@ -245,13 +245,25 @@ layout: null
         <section id="discographie" class="section-padding bg-alt">
             <div class="container">
                 <div class="section-header fade-up">
-                    <h2>Discographie</h2><a class="btn btn-text" href="/musique/">Explorer toutes les sorties</a>
-                    <p>L'œuvre complète, de l'album aux singles.</p>
+                    <h2>Découvrir Deygo Josy</h2>
                 </div>
-                
                 <div class="disco-grid">
                     {% assign releases = site.sorties | sort: 'rank' %}
-                    {% for entry in releases %}
+                    {% assign selection = '221,SINNO,VACCIN' | split: ',' %}
+                    {% for name in selection %}
+                    {% assign entry = releases | where: 'title', name | first %}
+                    {% if entry %}
+                    <article class="disco-card fade-up">
+                        <a class="discovery-play" data-album="{{ entry.deezer_album | escape }}" data-title="{{ entry.title | escape }}" href="{{ entry.url }}" aria-label="Écouter {{ entry.title | escape }}"><img src="{{ site.data.apercus[entry.cover] | default: entry.cover | escape }}" alt="" class="disco-cover" loading="lazy"></a>
+                        <h3 class="disco-title">{{ entry.title | escape }}</h3>
+                        <p>{% case name %}{% when '221' %}Du rap en solo, aux couleurs du Sénégal.{% when 'SINNO' %}Sept morceaux pour entrer dans mon univers, de « Sinno » à « Mbiir Thiagal Bawdi ».{% else %}Retrouve-moi avec Josy Family sur notre album collectif.{% endcase %}</p>
+                        {% include ecoute.html release=entry %}
+                    </article>
+                    {% endif %}{% endfor %}
+                </div>
+                <div class="section-header fade-up"><h2>Autres sorties</h2><a class="btn btn-text" href="/musique/">Toute la discographie</a></div>
+                <div class="disco-grid">
+                    {% for entry in releases %}{% if selection contains entry.title %}{% continue %}{% endif %}
                     <article class="disco-card fade-up">
                         <a href="{{ entry.url }}"><img src="{{ site.data.apercus[entry.cover] | default: entry.cover | escape }}" alt="Pochette de {{ entry.title | escape }}" class="disco-cover" loading="lazy"></a>
                         <div class="disco-meta"><span class="disco-type">{{ entry.kind | escape }}</span></div>
