@@ -2,7 +2,7 @@
   const params = new URLSearchParams(location.hash.slice(1));
   const page = new URL(params.get('page') || '/', location.origin);
   const isSitePage = url => url.origin === location.origin &&
-    /^\/(?:$|index\.html$|(?:musique|concerts|actualites|tournee)(?:\/[\w-]*)*\/?$|(?:epk|cookies|mentions-legales|confidentialite)\.html$)/.test(url.pathname);
+    /^\/(?:$|index\.html$|(?:musique|concerts|actualites|tournee|videos)(?:\/[\w-]*)*\/?$|(?:epk|cookies|mentions-legales|confidentialite)\.html$)/.test(url.pathname);
   if (!isSitePage(page) || !/^\d+$/.test(params.get('album'))) {
     location.replace('/musique/');
     return;
