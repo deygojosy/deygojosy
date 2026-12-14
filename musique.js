@@ -12,7 +12,10 @@ const share = document.querySelector('#share');
 if (share && (navigator.share || navigator.clipboard)) {
     share.hidden = false;
     share.addEventListener('click', async () => {
-        const url = document.querySelector('[rel="canonical"]').href;
+        const destination = new URL(document.querySelector('[rel="canonical"]').href);
+        const track = new URLSearchParams(location.search).get('piste');
+        if (/^\d+$/.test(track)) destination.searchParams.set('piste', track);
+        const url = destination.href;
         try {
             if (navigator.share) {
                 await navigator.share({title: document.title, url});
