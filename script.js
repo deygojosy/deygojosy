@@ -178,10 +178,20 @@ if (concertBanner) {
             + (start.length > 10 ? ' · ' + start.slice(11,16).replace(':',' h ') : '');
         return {card, start: Date.parse(start), end: Date.parse(date + 'T23:59:59.999' + offset)};
     }).sort((a,b) => a.start - b.start);
+    const shortcut = document.querySelector('[data-concert-shortcut]');
     function refreshConcert() {
         const next = shows.find(show => show.end >= Date.now());
         for (const show of shows) show.card.hidden = show !== next;
         concertBanner.hidden = !next;
+        if (shortcut && next) {
+            shortcut.href = next.card.querySelector('a').href;
+            const city = next.card.querySelector('h2').textContent;
+            const date = next.card.querySelector('time').textContent;
+            shortcut.textContent = 'Concert à ' + city + ' · ' + date;
+        } else if (shortcut) {
+            shortcut.href = '/concerts/';
+            shortcut.textContent = 'Voir les concerts';
+        }
     }
     refreshConcert();
     window.addEventListener('pageshow', refreshConcert);
