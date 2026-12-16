@@ -7,7 +7,6 @@
 <body><header><a class="brand" href="/">DEYGO JOSY</a>{% include navigation.html %}</header><main>
 <a href="/concerts/">Tous les concerts</a>
 <h1>{{ page.title | escape }}</h1>
-{% if page.poster %}<img style="max-width:min(100%,32rem)" src="{{ page.poster | escape }}" alt="Affiche de {{ page.title | escape }}">{% endif %}
 {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
 <p>{{ page.venue | escape }} · {{ page.city | escape }}</p>
 <p><time datetime="{{ page.start | escape }}">{{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains "T" %} à {{ page.start | slice: 11,5 }} (heure locale){% else %} · Horaire à confirmer{% endif %}</time></p>
@@ -20,6 +19,7 @@
 {% capture invitation %}{{ page.title }} · {{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains 'T' %} à {{ page.start | slice: 11,5 }}{% endif %} · {{ page.venue }}. https://deygojosy.com{{ page.url }}{% endcapture %}
 <a class="button" data-event="share_whatsapp" href="https://wa.me/?text={{ invitation | strip | url_encode }}">Partager sur WhatsApp</a>
 </section>
+{% if page.poster %}<img style="max-width:min(100%,32rem)" src="{{ page.poster | escape }}" alt="Affiche de {{ page.title | escape }}">{% endif %}
 {% if page.recap or page.photos or page.live_url %}
 <section class="live-memory"><h2>Retour sur le concert</h2>
 {% if page.recap %}<p>{{ page.recap | escape | newline_to_br }}</p>{% endif %}
