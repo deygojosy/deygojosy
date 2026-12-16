@@ -210,6 +210,7 @@ layout: null
             <div class="hero-content">
                 <h1 class="hero-title">DEYGO JOSY</h1>
                 <p class="hero-subtitle">L'identité du rap Foutanké</p>
+                <p><a data-concert-shortcut href="/concerts/" style="display:inline-block;padding:.6em;color:inherit;text-decoration:underline;text-underline-offset:.2em">Voir les concerts</a></p>
                 <div class="hero-actions">
                     <a data-event="listen_platform" href="{{ featured.link | default: '/musique/' }}" class="btn btn-primary">Écouter {{ featured.title | default: 'la musique' | escape }}</a>
                     <a href="{{ site.data.editorial.clip_url | escape }}" data-clip data-event="open_clip" target="_blank" rel="noopener noreferrer" class="btn btn-outline">{{ site.data.editorial.clip_label | escape }}</a>
@@ -538,6 +539,6 @@ layout: null
 
     <!-- Fichier JS -->
     <script src="/ecoute.js?v={{ site.time | date: '%s' }}" defer></script>
-    <script src="script.js"></script>
+    <script src="script.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
