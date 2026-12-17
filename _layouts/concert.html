@@ -15,6 +15,7 @@
 {% capture destination %}{{ page.venue }}, {{ page.city }}{% endcapture %}
 <a class="button" href="{% if page.directions %}{{ page.directions | escape }}{% else %}https://www.google.com/maps/dir/?api=1&amp;destination={{ destination | strip | url_encode }}{% endif %}">Itinéraire vers le lieu</a>
 {% if page.tickets %}<a class="button" href="{{ page.tickets | escape }}">Billetterie</a>{% endif %}
+<label id="reminder-choice" hidden><input type="checkbox" id="concert-reminder"> Me rappeler le concert 1 heure avant dans mon calendrier</label>
 <button hidden id="calendar" data-location="{{ page.venue | escape }}, {{ page.city | escape }}">Ajouter à mon calendrier</button>
 {% capture invitation %}{{ page.title }} · {{ page.start | slice: 8,2 }}/{{ page.start | slice: 5,2 }}/{{ page.start | slice: 0,4 }}{% if page.start contains 'T' %} à {{ page.start | slice: 11,5 }}{% endif %} · {{ page.venue }}. https://deygojosy.com{{ page.url }}{% endcapture %}
 <a class="button" data-event="share_whatsapp" href="https://wa.me/?text={{ invitation | strip | url_encode }}">Partager sur WhatsApp</a>
@@ -25,4 +26,4 @@
 {% if page.recap %}<p>{{ page.recap | escape | newline_to_br }}</p>{% endif %}
 {% for photo in page.photos %}<a href="{{ photo | escape }}"><img loading="lazy" src="{{ photo | escape }}" alt="Photo du concert à {{ page.city | escape }} · {{ forloop.index }}"></a>{% endfor %}
 {% if page.live_url %}<p><a class="button" href="{{ page.live_url | escape }}">Voir l’extrait live</a></p>{% endif %}</section>{% endif %}
-<script src="/concert.js" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>{% include audience.html %}</body></html>
+<script src="/concert.js?v={{ site.time | date: '%s' }}" defer></script></main><footer><a href="/#booking">Contacter le management</a> · <a href="/mentions-legales.html">Mentions légales</a></footer>{% include audience.html %}</body></html>

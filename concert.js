@@ -27,6 +27,9 @@ function foldLine(line) {
 }
 
 if (!Number.isNaN(concertStart.getTime())) {
+    const reminder = document.querySelector('#concert-reminder');
+    const canRemind = start.includes('T') && concertStart > new Date();
+    if (reminder && canRemind) document.querySelector('#reminder-choice').hidden = false;
     calendar.hidden = false;
     calendar.addEventListener('click', () => {
         const lines = [
@@ -35,8 +38,12 @@ if (!Number.isNaN(concertStart.getTime())) {
             start.length === 10 ? 'DTSTART;VALUE=DATE:' + start.replace(/-/g, '') : 'DTSTART:' + calendarTime(concertStart),
             'SUMMARY:' + calendarText(document.querySelector('h1').textContent),
             'LOCATION:' + calendarText(calendar.dataset.location), 'URL:' + canonical,
-            'END:VEVENT', 'END:VCALENDAR'
         ];
+        if (canRemind && reminder?.checked) {
+            lines.push('BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY',
+                'DESCRIPTION:' + calendarText(document.querySelector('h1').textContent), 'END:VALARM');
+        }
+        lines.push('END:VEVENT', 'END:VCALENDAR');
         const file = new Blob([lines.map(foldLine).join('\r\n') + '\r\n'], {type: 'text/calendar;charset=utf-8'});
         const link = document.createElement('a');
         link.href = URL.createObjectURL(file);
