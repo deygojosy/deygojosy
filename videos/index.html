@@ -3,6 +3,18 @@ layout: rubrique
 title: Vidéos
 description: Retrouvez Deygo Josy en vidéo, du concert de Mo’velly au CICES au Grand Théâtre de Dakar avec BRMX.
 ---
+<nav aria-label="Explorer les vidéos"><a href="#clips-officiels">Clips officiels</a> · <a href="#mo-velly-cices-2026">Sur scène</a> · <a href="#tiktok-7718747406459817222">Sur TikTok</a></nav>
+<section id="clips-officiels">
+<h2>Clips officiels</h2>
+<div class="grid">
+{% assign releases = site.sorties | sort: 'rank' %}
+{% for entry in releases %}{% if entry.video %}
+<article class="card"><a data-clip href="https://www.youtube.com/watch?v={{ entry.video | escape }}"><img loading="lazy" src="{{ site.data.apercus[entry.cover] | default: entry.cover | escape }}" alt=""><strong>Voir le clip · {{ entry.title | escape }}</strong></a>
+<a href="{{ entry.url }}">Écouter {{ entry.title | escape }}</a></article>
+{% endif %}{% endfor %}
+</div>
+</section>
+<script src="/clip.js?v={{ site.time | date: '%s' }}" defer></script>
 <article id="mo-velly-cices-2026">
 <h2>Deygo Josy au concert de Mo’velly au CICES</h2>
 <p><time datetime="2026-11-14">14 novembre 2026</time> · 40 secondes</p>
